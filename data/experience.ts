@@ -1,6 +1,13 @@
 import { JobExprienceData } from "@/types/types";
 
 export const PREVIOUS_JOBS: JobExprienceData[] = [
+    {
+    title: "Senior Frontend Developer",
+    companyName: "ValueEQ",
+    companyLink: "https://www.valueeq.com/",
+    location: "Remote",
+    date: "Dec 2024 – Apr 2026",
+  },
   {
     title: "Senior Frontend Developer",
     companyName: "Codia",
@@ -26,11 +33,11 @@ export const PREVIOUS_JOBS: JobExprienceData[] = [
 
 export const CURRENT_JOBS: JobExprienceData[] = [
   {
-    title: "Senior Frontend Developer",
-    companyName: "ValueEQ",
-    companyLink: "https://www.valueeq.com/",
-    location: "Remote",
-    date: "Dec 2024 – Apr 2026",
+    title: "Web Developer",
+    companyName: "Melodica",
+    companyLink: "https://www.melodica.ae/",
+    location: "On Site",
+    date: "Nov 2026 – Present",
   },
   {
     title: "Public speaker & Content creator",
