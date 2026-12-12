@@ -1,0 +1,20 @@
+# gitcoder.me
+
+> Personal website of Yassine (gitcoder), a software engineer from Morocco building fast, maintainable web products.
+
+## Main pages
+
+- [Home](https://gitcoder.me/): Overview of Yassine — background, experience, selected projects, crafts, and contact details.
+- [How I build](https://gitcoder.me/how-i-build): Yassine's engineering approach, preferred stack, and how he ships scalable web applications.
+
+## Work and writing
+
+- [GitHub](https://github.com/letyassine): Open-source projects and source code.
+- [Resume](https://drive.proton.me/urls/AF7Z1R99DW#lJOkEz7H9MDN): Full resume.
+- [Articles](https://gitcoder.substack.com/): Writing and notes on Substack.
+
+## Contact
+
+- [Book a call](https://cal.com/gitcoder/30min): Schedule a 30-minute call.
+- [Email](mailto:yassinehaimouch@outlook.com): Direct email contact.
+- [LinkedIn](https://www.linkedin.com/in/letyassine): Professional profile.
