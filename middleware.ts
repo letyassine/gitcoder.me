@@ -1,8 +1,4 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createProxy } from "next-i18next/proxy";
-import i18nConfig from "./app/i18n/config";
-
-const i18nProxy = createProxy(i18nConfig);
 
 const MD_PATH: Record<string, string> = {
   "/": "/index.md",
@@ -88,25 +84,25 @@ export function middleware(req: NextRequest) {
 
   const normalized = pathname !== "/" && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
   const mdPath = MD_PATH[normalized];
-  if (mdPath) {
-    const pref = prefersMarkdown(req.headers.get("accept"));
-    if (pref === "markdown") {
-      const url = req.nextUrl.clone();
-      url.pathname = mdPath;
-      return withVary(NextResponse.rewrite(url));
-    }
-    if (pref === "not-acceptable") {
-      return withVary(
-        new NextResponse("Not Acceptable", {
-          status: 406,
-          headers: { "Content-Type": "text/plain; charset=utf-8" },
-        }),
-      );
-    }
-    return withVary(i18nProxy(req));
+  if (!mdPath) return NextResponse.next();
+
+  const pref = prefersMarkdown(req.headers.get("accept"));
+  if (pref === "markdown") {
+    const url = req.nextUrl.clone();
+    url.pathname = mdPath;
+    return withVary(NextResponse.rewrite(url));
+  }
+  if (pref === "not-acceptable") {
+    return withVary(
+      new NextResponse("Not Acceptable", {
+        status: 406,
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+      }),
+    );
   }
 
-  return i18nProxy(req);
+  // HTML preferred: continue normally (no locale-path redirect).
+  return withVary(NextResponse.next());
 }
 
 export const config = {
