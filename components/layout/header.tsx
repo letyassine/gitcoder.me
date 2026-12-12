@@ -36,14 +36,14 @@ const Header = () => {
 
   return (
     <Dir
-      as="nav"
+      as="header"
       className={cn(
         "border-overlay dark:border-charcoal-gray sticky top-0 z-[1000] mx-auto flex h-[73px] w-full max-w-3xl items-center justify-between border-x border-b p-4 backdrop-blur-xl sm:p-6",
         isScrolled ? "dark:bg-charcoal-black/80 bg-white/80" : "",
       )}
     >
       <div className="cursed bg-fd-background/40 absolute inset-0 -z-10 h-full w-full backdrop-blur-xs" />
-      <Disclosure as="div" className="w-full sm:hidden">
+      <Disclosure as="nav" className="w-full sm:hidden" aria-label="Primary">
         {({ close }) => (
           <>
             <div className="flex w-full items-center justify-between">
@@ -132,26 +132,28 @@ const Header = () => {
           <span className="text-[12px] font-medium"> {t("Open to work")}</span>
         </div>
       </div>
-      <ul className="hidden items-center justify-center gap-4 text-[13px] leading-[14px] font-semibold tracking-tighter sm:flex dark:text-white">
-        <li className="leading-0 lg:hidden">
-          <ThemeToggle />
-        </li>
-        <li>
-          <Link href="/#about" className="hover:underline">
-            {t("About")}
-          </Link>
-        </li>
-        <li>
-          <Link href="/#projects" className="hover:underline">
-            {t("Projects")}
-          </Link>
-        </li>
-        <li>
-          <Button asChild>
-            <Link href="/#contact">{t("Contact")}</Link>
-          </Button>
-        </li>
-      </ul>
+      <nav aria-label="Primary" className="hidden sm:block">
+        <ul className="flex items-center justify-center gap-4 text-[13px] leading-[14px] font-semibold tracking-tighter dark:text-white">
+          <li className="leading-0 lg:hidden">
+            <ThemeToggle />
+          </li>
+          <li>
+            <Link href="/#about" className="hover:underline">
+              {t("About")}
+            </Link>
+          </li>
+          <li>
+            <Link href="/#projects" className="hover:underline">
+              {t("Projects")}
+            </Link>
+          </li>
+          <li>
+            <Button asChild>
+              <Link href="/#contact">{t("Contact")}</Link>
+            </Button>
+          </li>
+        </ul>
+      </nav>
     </Dir>
   );
 };
