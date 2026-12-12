@@ -63,6 +63,7 @@ export function markdownResponse(key: PageKey) {
     headers: {
       "Content-Type": "text/markdown; charset=utf-8",
       "Link": `<${SITE}${page.htmlPath === "/" ? "/" : page.htmlPath}>; rel="canonical"`,
+      Vary: "Accept",
     },
   });
 }
